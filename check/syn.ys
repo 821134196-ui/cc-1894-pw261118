@@ -1,0 +1,6 @@
+read_verilog rtl/rate_frontend.v rtl/lane_sampler.v rtl/antiphase_sampler.v
+hierarchy -top antiphase_sampler -chparam LANES 4 -chparam DW 8 -chparam CAP 4
+proc; opt
+check -assert
+select -assert-none t:*DLATCH* t:*LATCH*
+stat
